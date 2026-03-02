@@ -1,0 +1,110 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environment (local)
+paletizador/
+venv/
+ENV/
+env/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# PDFs generados
+*.pdf
+
+# Datos de negocio reales (confidencial)
+ejemplos_csv/*.xls
+ejemplos_csv/*.xlsx
+release/
+
+# Logos (copyright terceros)
+logos/
+
+# Configuración local
+.claude/settings.local.json
+*.bat
+
+# Datos temporales
+temp/
+tmp/
+
+# Spec files de PyInstaller
+*.spec
+
+# Etiquetas generadas (output, no código)
+etiquetas_generadas/
+
+# PDFs en ejemplos_csv (reportes de producción)
+ejemplos_csv/*.pdf
+
+# Documentación interna de desarrollo (sesiones, auditorías)
+CLAUDE.md
+PROGRESO_MEJORAS.md
+MEMORIA_SESION.md
+CAMBIOS_V2.md
+AUDITORIA_LOGICA.md
+AUDITORIA_CODIGO.md
+AUDITORIA_CODIGO.md
+RESUMEN_HOY.md
+ETIQUETAS_PLAN.md
+ETIQUETAS_SESION_5.md
+ETIQUETAS_RESUMEN_PROGRESO.md
+PLAN_REFACTOR_GUI.md
+REFACTOR_COMPLETADO.md
+TEST_SUITE_README.md
+SESION_7_RESUMEN.md
+INSTRUCCIONES_SUBIR_GITHUB.md
+"auditoria inicial.md"
+auditoria\ inicial.md
+
+# Legacy files (replaced by asignador_v2.py and inline constants)
+asignador.py
+constants.py
+
+# Environment docs (machine-specific)
+ENTORNO_PYTHON.md
+
+# Fix output script (internal utility)
+fix_output_emojis.py
+gui_app.py
+
+# Empty legacy stub folders
+guicomponents/
+guicontrollers/
+guistyles/
+guiviews/
+
+# Template con rutas absolutas de Windows (artefacto de desarrollo)
+etiquetas/templates/1etiqueta.html

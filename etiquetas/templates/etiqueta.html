@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Etiqueta Palet</title>
+    <style>
+        @page { size: A4 landscape; margin: 0; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            width: 297mm; height: 210mm;
+            font-family: Arial, sans-serif;
+            background: white; position: relative;
+        }
+        .elemento {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            align-self: flex-start;
+            margin-left: 10px;
+        }
+        .valor { font-weight: bold; }
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+    <div class="elemento" style="left: 11.91mm; top: 162.73mm; width: 105.84mm; height: 39.69mm; background: white; color: black; border: 2px solid black; font-size: 29pt; border-radius: 4px; padding: 8px;">
+        <div class="label" style="font-size: 19pt;">VARIEDAD</div>
+        <div class="valor">{{ variedad }}</div>
+    </div>
+    <div class="elemento" style="left: 161.41mm; top: 56.89mm; width: 101.08mm; height: 21.17mm; background: white; color: black; border: 2px solid black; font-size: 26pt; border-radius: 4px; padding: 8px;">
+        <div class="valor">{{ plataforma }}</div>
+    </div>
+    <div class="elemento" style="left: 12.44mm; top: 131.24mm; width: 105.05mm; height: 28.58mm; background: white; color: black; border: 2px solid black; font-size: 29pt; border-radius: 4px; padding: 8px;">
+        <div class="label" style="font-size: 17pt;">PRODUCTO</div>
+        <div class="valor">{{ producto }}</div>
+    </div>
+    <div class="elemento" style="left: 128.07mm; top: 114.31mm; width: 166.17mm; height: 88.38mm; background: white; color: black; border: 2px solid black; font-size: 61pt; border-radius: 4px; padding: 8px;">
+        <div class="label" style="font-size: 29pt;">PLATAFORMA DE DESTINO</div>
+        <div class="valor">{{ plataforma }}</div>
+    </div>
+    <div class="elemento" style="left: 12.17mm; top: 76.47mm; width: 70.65mm; height: 25.67mm; background: white; color: black; border: 2px solid black; font-size: 30pt; border-radius: 4px; padding: 8px;">
+        <div class="label" style="font-size: 19pt;">BULTOS</div>
+        <div class="valor">{{ bultos }}</div>
+    </div>
+    <div class="elemento" style="left: 12.70mm; top: 104.78mm; width: 70.12mm; height: 23.55mm; background: white; color: black; border: 2px solid black; font-size: 30pt; border-radius: 4px; padding: 8px;">
+        <div class="label" style="font-size: 19pt;">PESO NETO</div>
+        <div class="valor">{{ peso_neto }}</div>
+    </div>
+    <div class="elemento" style="left: 12.44mm; top: 57.42mm; width: 69.86mm; height: 14.29mm; background: white; color: black; border: 2px solid black; font-size: 28pt; border-radius: 4px; padding: 8px;">
+        <div class="valor">{{ dia }}</div>
+    </div>
+    <div class="elemento" style="left: 99.22mm; top: 57.15mm; width: 31.75mm; height: 21.96mm; background: white; color: black; border: 2px solid black; font-size: 16pt; border-radius: 4px; padding: 8px;">
+        <div class="valor">{{ tipo_palet }}</div>
+    </div>
+    <div class="elemento" style="left: 16.67mm; top: 0.26mm; width: 272.25mm; height: 55.29mm; ">
+        <img class="logo-img" src="../../logos/logo_cliente.jpg" alt="">
+    </div>
+    <div class="elemento" style="left: 165.90mm; top: 83.35mm; width: 90.23mm; height: 26.20mm; ">
+        <img class="logo-img" src="../../logos/logo_empresa.jpg" alt="">
+    </div>
+</body>
+</html>

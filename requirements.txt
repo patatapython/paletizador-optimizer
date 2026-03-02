@@ -1,0 +1,20 @@
+# Sistema de Paletización IFCO/CHEP - Dependencias
+# Python 3.10+
+
+# GUI Framework
+customtkinter>=5.2.0
+
+# Data Processing
+pandas>=2.0.0
+openpyxl>=3.0.0  # Para leer Excel .xlsx
+xlrd>=2.0.0      # Para leer Excel .xls (legacy format)
+
+# PDF Generation
+reportlab>=4.0.0  # Para reportes PDF de paletización
+Jinja2>=3.1.0     # Para templates HTML de etiquetas
+WeasyPrint>=60.0  # Para convertir HTML→PDF (etiquetas)
+Pillow>=10.0.0    # Para procesamiento de imágenes
+
+# Testing (opcional)
+pytest>=7.0.0
+pytest-cov>=4.0.0
