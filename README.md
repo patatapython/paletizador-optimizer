@@ -87,6 +87,34 @@ The templates themselves can be customized with a built-in **visual WYSIWYG edit
 
 ---
 
+## Screenshots
+
+### Batch results — detailed pallet breakdown
+
+After loading an Excel order file and running the optimizer, the GUI displays results per platform in a tabbed view. Each pallet shows its type (METRO/EURO), whether it's homogeneous or mixed, the products assigned, crate types, equivalent heights, and deviation from target. The operator can scroll through all pallets and switch between the 5 platforms instantly.
+
+<div align="center">
+<img src="img/cp1.png" alt="Pallet assignment results" width="850">
+</div>
+
+### PDF report — pallet composition summary
+
+The system exports a printable PDF report that the warehouse operator uses as a reference while building the pallets. It lists every pallet with its contents: product name, quantity, crate type, equivalent height, and running total. This replaces the handwritten notes that operators used before.
+
+<div align="center">
+<img src="img/cp2.png" alt="PDF palletization report" width="550">
+</div>
+
+### Generated labels — ready to print
+
+For each product on each pallet, the system generates an A4 label with all the information the client needs: delivery day, pallet type, number of boxes, net weight, product name, variety, destination platform, and both company logos. These are printed and physically attached to the pallets before shipping.
+
+<div align="center">
+<img src="img/cp3.png" alt="Generated pallet labels" width="550">
+</div>
+
+---
+
 ## Features
 
 The system has three interfaces. The **desktop GUI** (CustomTkinter) is the primary tool: it handles CSV loading, order creation, batch Excel processing with expandable platform previews, tabbed result views (executive summary, detailed breakdown, KPI metrics), PDF report export, and label generation with progress tracking. The **CLI** supports the same core functionality through argparse — single files, batch mode, PDF export, verbose/quiet flags — useful for scripting or quick checks. And the **visual template editor** provides a standalone design environment for label layouts.

@@ -87,6 +87,34 @@ Las propias plantillas se pueden personalizar con un **editor visual WYSIWYG int
 
 ---
 
+## Capturas de pantalla
+
+### Resultados batch — desglose detallado por palet
+
+Tras cargar el Excel de pedidos y ejecutar el optimizador, la interfaz muestra los resultados por plataforma en pestañas. Cada palet indica su tipo (METRO/EURO), si es homogéneo o mixto, los productos asignados, tipos de caja, alturas equivalentes y desviación respecto al objetivo. El operario puede navegar por todos los palets y cambiar entre las 5 plataformas al instante.
+
+<div align="center">
+<img src="img/cp1.png" alt="Resultados de asignación de palets" width="850">
+</div>
+
+### Informe PDF — resumen de composición de palets
+
+El sistema exporta un informe PDF imprimible que el operario de almacén usa como referencia mientras monta los palets. Lista cada palet con su contenido: producto, cantidad, tipo de caja, altura equivalente y total acumulado. Esto sustituye las notas manuscritas que se hacían antes.
+
+<div align="center">
+<img src="img/cp2.png" alt="Informe PDF de paletización" width="550">
+</div>
+
+### Etiquetas generadas — listas para imprimir
+
+Para cada producto en cada palet, el sistema genera una etiqueta A4 con toda la información que necesita el cliente: día de entrega, tipo de palet, número de bultos, peso neto, nombre del producto, variedad, plataforma de destino y los logos de ambas empresas. Se imprimen y se pegan físicamente en los palets antes del envío.
+
+<div align="center">
+<img src="img/cp3.png" alt="Etiquetas generadas para palets" width="550">
+</div>
+
+---
+
 ## Funcionalidades
 
 El sistema tiene tres interfaces. La **interfaz grafica** (CustomTkinter) es la herramienta principal: gestiona la carga de CSV, creacion de pedidos, procesamiento batch de Excel con previsualizaciones expandibles por plataforma, vistas de resultados por pestanas (resumen ejecutivo, desglose detallado, metricas y KPIs), exportacion de informes PDF y generacion de etiquetas con seguimiento de progreso. La **CLI** soporta la misma funcionalidad principal a traves de argparse — ficheros individuales, modo batch, exportacion PDF, flags verbose/quiet — util para scripting o comprobaciones rapidas. Y el **editor visual de plantillas** proporciona un entorno de diseno independiente para los layouts de etiquetas.
