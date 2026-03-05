@@ -258,7 +258,8 @@ class MainWindow(ctk.CTk):
         progress_window.geometry("700x550")
         progress_window.resizable(False, False)
         progress_window.transient(self)
-        progress_window.grab_set()
+        progress_window.update_idletasks()
+        progress_window.after(100, lambda: progress_window.grab_set())
 
         # Centrar ventana
         progress_window.update_idletasks()
@@ -650,10 +651,10 @@ class MainWindow(ctk.CTk):
             progress_window.geometry("550x220")
             progress_window.resizable(False, False)
             progress_window.transient(self)
-            progress_window.grab_set()
 
             # Centrar
             progress_window.update_idletasks()
+            progress_window.after(100, lambda: progress_window.grab_set())
             x = (progress_window.winfo_screenwidth() // 2) - (550 // 2)
             y = (progress_window.winfo_screenheight() // 2) - (220 // 2)
             progress_window.geometry(f"550x220+{x}+{y}")
@@ -982,10 +983,10 @@ class MainWindow(ctk.CTk):
             progress_window.geometry("500x200")
             progress_window.resizable(False, False)
             progress_window.transient(self)
-            progress_window.grab_set()
 
             # Centrar ventana
             progress_window.update_idletasks()
+            progress_window.after(100, lambda: progress_window.grab_set())
             x = (progress_window.winfo_screenwidth() // 2) - (500 // 2)
             y = (progress_window.winfo_screenheight() // 2) - (200 // 2)
             progress_window.geometry(f"500x200+{x}+{y}")
@@ -1067,10 +1068,10 @@ class MainWindow(ctk.CTk):
                         resultado_dialog.geometry("550x300")
                         resultado_dialog.resizable(False, False)
                         resultado_dialog.transient(self)
-                        resultado_dialog.grab_set()
 
                         # Centrar
                         resultado_dialog.update_idletasks()
+                        resultado_dialog.after(100, lambda: resultado_dialog.grab_set())
                         x = (resultado_dialog.winfo_screenwidth() // 2) - (550 // 2)
                         y = (resultado_dialog.winfo_screenheight() // 2) - (300 // 2)
                         resultado_dialog.geometry(f"550x300+{x}+{y}")
