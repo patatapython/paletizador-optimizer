@@ -241,7 +241,7 @@ class TestCalcularMejoraBalanceo(unittest.TestCase):
             altura_destino_antes=30.0,
             altura_origen_despues=40.0,
             altura_destino_despues=40.0,
-            altura_objetivo=40.0
+            altura_objetivo_origen=40.0
         )
 
         self.assertGreater(mejora, 0)  # Hay mejora
@@ -254,7 +254,7 @@ class TestCalcularMejoraBalanceo(unittest.TestCase):
             altura_destino_antes=40.0,
             altura_origen_despues=50.0,
             altura_destino_despues=30.0,
-            altura_objetivo=40.0
+            altura_objetivo_origen=40.0
         )
 
         self.assertLess(mejora, 0)  # Empeora

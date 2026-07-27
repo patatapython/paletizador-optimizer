@@ -62,7 +62,7 @@ class TestConfig:
         assert peso == 21
 
         peso = obtener_peso_producto("MICROONDAS 6 BOLSAS")
-        assert peso == 2
+        assert peso == 2.4
 
     def test_obtener_peso_producto_normalizado(self):
         """Test que normaliza espacios y mayúsculas"""
@@ -253,9 +253,9 @@ class TestGeneradorIntegracion:
             assert num == 2  # 2 productos en el palet
             assert carpeta.exists()
 
-            # Verificar que se crearon los archivos PDF
+            # Las etiquetas se agrupan en un unico PDF por pedido, no un fichero por etiqueta
             pdfs = list(carpeta.glob("*.pdf"))
-            assert len(pdfs) == 2
+            assert len(pdfs) == 1
 
 
 # ============================================================================

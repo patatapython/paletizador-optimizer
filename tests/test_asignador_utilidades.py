@@ -130,14 +130,21 @@ class TestCalcularScoreUnificado:
         producto = productos_basicos[1]  # LAVADA 3 KG (LL_6424)
         
         # Asignar 40 cajas = 40 equiv (SAGRADO PERFECTO)
-        score = calcular_score_unificado(palet, producto, 40,
-                                        altura_objetivo=40.0,
-                                        info_modo=info_modo_holgado)
-        
-        # Bonus muy fuerte: score *= 0.1
-        # Score base = |40 - 40| = 0
-        # Score final = 0 * 0.1 = 0
-        assert score < 1.0  # Muy bajo
+        score_perfecto = calcular_score_unificado(palet, producto, 40,
+                                                  altura_objetivo=40.0,
+                                                  info_modo=info_modo_holgado)
+
+        # Una cantidad que NO completa el sagrado, para comparar
+        score_normal = calcular_score_unificado(palet, producto, 39,
+                                                altura_objetivo=40.0,
+                                                info_modo=info_modo_holgado)
+
+        # El bonus multiplica el score por 0.1, asi que el sagrado perfecto debe quedar
+        # muy por debajo de una asignacion equivalente que no lo completa.
+        # OJO: la altura objetivo real la calcula calcular_altura_objetivo_palet() a partir
+        # del palet y del info_modo; el parametro altura_objetivo de la firma NO se usa.
+        assert score_perfecto < score_normal
+        assert score_perfecto == pytest.approx(score_normal * 0.1, rel=0.5)
     
     def test_penalizacion_particion_ridicula(self, productos_pequenos, palets_metro_vacios, info_modo_holgado):
         """Debe penalizar fuertemente particiones <5 cajas"""

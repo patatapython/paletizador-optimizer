@@ -168,7 +168,7 @@ sudo pacman -S pango harfbuzz
 | Informes PDF | ReportLab |
 | Etiquetas PDF | WeasyPrint, Jinja2 |
 | Imagenes | Pillow |
-| Tests | pytest (66/68 pasando) |
+| Tests | pytest — 81 pasando, 5 omitidos (los de integración necesitan pedidos reales de cliente, no publicados) |
 
 ---
 

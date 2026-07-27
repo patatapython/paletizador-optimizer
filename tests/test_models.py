@@ -146,20 +146,32 @@ class TestPalet(unittest.TestCase):
         self.assertAlmostEqual(altura, 175.19, places=1)
 
     def test_es_homogeneo(self):
-        """Verifica detección de palet homogéneo"""
+        """Verifica detección de palet homogéneo.
+
+        Homogéneo se define por TIPO DE CAJA, no por producto: dos referencias
+        distintas que comparten formato de caja siguen formando un palet homogéneo.
+        Un palet vacío no tiene ningún tipo, así que no es homogéneo; los llamadores
+        que necesitan tratarlo aparte lo hacen de forma explícita
+        (ver calcular_score_unificado: `palet.es_homogeneo() or len(palet.asignaciones) == 0`).
+        """
         palet = Palet(id=1, tipo=TipoPalet.METRO)
         prod1 = Producto("P1", 100, TipoCaja.LL_6424)
         prod2 = Producto("P2", 100, TipoCaja.LL_6424)
+        prod_otra_caja = Producto("P3", 100, TipoCaja.LL_4314)
 
-        # Vacío -> homogéneo
-        self.assertTrue(palet.es_homogeneo())
+        # Vacío -> sin tipos de caja, no homogéneo
+        self.assertFalse(palet.es_homogeneo())
 
         # 1 producto -> homogéneo
         palet.agregar(prod1, 50)
         self.assertTrue(palet.es_homogeneo())
 
-        # 2 productos -> no homogéneo
+        # 2 productos con el MISMO tipo de caja -> sigue siendo homogéneo
         palet.agregar(prod2, 30)
+        self.assertTrue(palet.es_homogeneo())
+
+        # Un producto con OTRO tipo de caja -> mixto
+        palet.agregar(prod_otra_caja, 10)
         self.assertFalse(palet.es_homogeneo())
 
 

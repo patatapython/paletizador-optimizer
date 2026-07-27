@@ -1,12 +1,32 @@
 # Tests de integracion con CSVs reales
+#
+# Los pedidos reales (sur, getafe, madrid, malaga, santander) son datos de negocio de un
+# cliente y estan excluidos del repositorio por .gitignore. Cuando no estan disponibles,
+# estos tests se omiten con un motivo explicito en lugar de fallar.
+from pathlib import Path
+
 import pytest
 from loader import cargar_pedido
 from asignador_v2 import asignar_paletizacion_v2
 
+RAIZ_PROYECTO = Path(__file__).resolve().parent.parent
+DIR_EJEMPLOS = RAIZ_PROYECTO / "ejemplos_csv"
+
+
+def ruta_csv(nombre: str) -> str:
+    """Devuelve la ruta absoluta de un CSV de ejemplo, u omite el test si no existe."""
+    ruta = DIR_EJEMPLOS / nombre
+    if not ruta.is_file():
+        pytest.skip(
+            f"Falta ejemplos_csv/{nombre}: datos de pedidos reales de cliente, "
+            "excluidos del repositorio por confidencialidad"
+        )
+    return str(ruta)
+
 
 class TestIntegracionCSVs:
     def test_sur_csv(self):
-        productos, num_metro, num_euro, sumatorio = cargar_pedido("ejemplos_csv/sur.csv")
+        productos, num_metro, num_euro, sumatorio = cargar_pedido(ruta_csv("sur.csv"))
         estado = asignar_paletizacion_v2(productos, num_metro, num_euro, sumatorio)
         
         assert estado.es_valido()
@@ -18,7 +38,7 @@ class TestIntegracionCSVs:
         assert sagrados >= 3
     
     def test_santander_csv(self):
-        productos, num_metro, num_euro, sumatorio = cargar_pedido("ejemplos_csv/santander.csv")
+        productos, num_metro, num_euro, sumatorio = cargar_pedido(ruta_csv("santander.csv"))
         
         assert num_metro == 0
         assert num_euro == 6
@@ -34,7 +54,7 @@ class TestIntegracionCSVs:
         assert sagrados_euro >= 1
     
     def test_madrid_csv(self):
-        productos, num_metro, num_euro, sumatorio = cargar_pedido("ejemplos_csv/madrid.csv")
+        productos, num_metro, num_euro, sumatorio = cargar_pedido(ruta_csv("madrid.csv"))
         estado = asignar_paletizacion_v2(productos, num_metro, num_euro, sumatorio)
         
         assert estado.es_valido()
@@ -49,7 +69,7 @@ class TestParticionesRidiculas:
         from loader import cargar_pedido
         from asignador_v2 import asignar_paletizacion_v2
         
-        productos, num_metro, num_euro, sumatorio = cargar_pedido("ejemplos_csv/madrid.csv")
+        productos, num_metro, num_euro, sumatorio = cargar_pedido(ruta_csv("madrid.csv"))
         estado = asignar_paletizacion_v2(productos, num_metro, num_euro, sumatorio)
         
         # Verificar que NO hay asignaciones <5 cajas (excepto si son todas las restantes)
@@ -73,7 +93,7 @@ class TestParticionesRidiculas:
         csvs = ["sur.csv", "getafe.csv", "madrid.csv", "malaga.csv", "santander.csv"]
         
         for csv_name in csvs:
-            productos, num_metro, num_euro, sumatorio = cargar_pedido(f"ejemplos_csv/{csv_name}")
+            productos, num_metro, num_euro, sumatorio = cargar_pedido(ruta_csv(csv_name))
             estado = asignar_paletizacion_v2(productos, num_metro, num_euro, sumatorio)
             
             for palet in estado.palets:
