@@ -92,11 +92,11 @@ class Producto:
 
     def __str__(self) -> str:
         """Representación legible del producto"""
-        return f"{self.nombre}: {self.cantidad_total} cajas {self.tipo_caja.nombre}"
+        return f"{self.nombre}: {self.cantidad_total} cajas {self.tipo_caja.nombre_corto}"
 
     def __repr__(self) -> str:
         """Representación técnica del producto para debugging"""
-        return f"Producto(nombre='{self.nombre}', cantidad_total={self.cantidad_total}, tipo_caja={self.tipo_caja.nombre})"
+        return f"Producto(nombre='{self.nombre}', cantidad_total={self.cantidad_total}, tipo_caja={self.tipo_caja.nombre_corto})"
 
     def cajas_equivalentes(self) -> float:
         """Retorna cantidad en cajas equivalentes 6424"""
